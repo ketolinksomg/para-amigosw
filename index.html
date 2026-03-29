@@ -1,4 +1,53 @@
-<video id="video-troleo">
-        <source src="Video Project 26.mp4" type="video/mp4">
-        Tu navegador no soporta videos.
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ ALERTA DE SEGURIDAD ⚠️</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: black; display: flex; justify-content: center; align-items: center; cursor: none; }
+        #video-troleo { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; /* Esto hace que el video llene toda la pantalla sin bordes negros */
+            display: none; 
+        }
+        .click-screen { color: white; font-family: 'Courier New', Courier, monospace; text-align: center; cursor: pointer; z-index: 10; text-transform: uppercase; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+    <div class="click-screen" id="start-btn" onclick="activarTroleo()">
+        <h1>⚠️ ERROR DE CONEXIÓN ⚠️</h1>
+        <p>Tu sesión de Steam/Roblox ha caducado.</p>
+        <p>Haz clic aquí para re-autenticar tu cuenta...</p>
+    </div>
+
+    <video id="video-troleo" playsinline>
+        <source src="troll.mp4" type="video/mp4">
     </video>
+
+    <script>
+        function activarTroleo() {
+            var video = document.getElementById("video-troleo");
+            var btn = document.getElementById("start-btn");
+            
+            btn.style.display = "none";
+            video.style.display = "block";
+            
+            // Forzar volumen al máximo (si el navegador lo permite)
+            video.volume = 1.0;
+            
+            // Intentar pantalla completa
+            if (video.requestFullscreen) { video.requestFullscreen(); }
+            else if (video.webkitRequestFullscreen) { video.webkitRequestFullscreen(); }
+
+            video.play();
+            video.loop = true;
+        }
+    </script>
+</body>
+</html>
