@@ -3,27 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>⚠️ ALERTA DE SEGURIDAD ⚠️</title>
+    <title>⚠️ ¡ALERTA DE SEGURIDAD! ⚠️</title>
     <style>
-        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: black; display: flex; justify-content: center; align-items: center; cursor: none; }
-        #video-troleo { 
-            position: fixed; 
-            top: 0; 
-            left: 0; 
-            width: 100%; 
-            height: 100%; 
-            object-fit: cover; /* Esto hace que el video llene toda la pantalla sin bordes negros */
-            display: none; 
+        body, html { 
+            margin: 0; padding: 0; width: 100%; height: 100%; 
+            overflow: hidden; background-color: black; 
+            display: flex; justify-content: center; align-items: center; 
         }
-        .click-screen { color: white; font-family: 'Courier New', Courier, monospace; text-align: center; cursor: pointer; z-index: 10; text-transform: uppercase; letter-spacing: 2px; }
+        #video-troleo { 
+            position: fixed; top: 0; left: 0; 
+            width: 100%; height: 100%; 
+            object-fit: contain; /* Para que se vea el Trollface completo sin cortarse */
+            display: none; 
+            background-color: white;
+        }
+        .click-screen { 
+            color: white; font-family: 'Courier New', Courier, monospace; 
+            text-align: center; cursor: pointer; padding: 20px;
+        }
+        h1 { color: #ff0000; font-size: 2.5em; }
     </style>
 </head>
 <body>
 
     <div class="click-screen" id="start-btn" onclick="activarTroleo()">
-        <h1>⚠️ ERROR DE CONEXIÓN ⚠️</h1>
-        <p>Tu sesión de Steam/Roblox ha caducado.</p>
-        <p>Haz clic aquí para re-autenticar tu cuenta...</p>
+        <h1>⚠️ ERROR CRÍTICO ⚠️</h1>
+        <p>Se ha detectado un acceso no autorizado desde una IP desconocida.</p>
+        <p><strong>HAZ CLIC AQUÍ</strong> para bloquear el acceso a tu cuenta de Roblox/Steam.</p>
     </div>
 
     <video id="video-troleo" playsinline>
@@ -38,14 +44,16 @@
             btn.style.display = "none";
             video.style.display = "block";
             
-            // Forzar volumen al máximo (si el navegador lo permite)
-            video.volume = 1.0;
+            video.volume = 1.0; // Audio a tope
             
-            // Intentar pantalla completa
+            // Intento de pantalla completa
             if (video.requestFullscreen) { video.requestFullscreen(); }
             else if (video.webkitRequestFullscreen) { video.webkitRequestFullscreen(); }
 
-            video.play();
+            video.play().catch(function(error) {
+                console.log("Error al reproducir: " + error);
+            });
+            
             video.loop = true;
         }
     </script>
